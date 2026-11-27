@@ -683,7 +683,7 @@ dependencies = [
 
 [[package]]
 name = "docx2moodle"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "tauri",
  "tauri-build",

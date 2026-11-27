@@ -1,6 +1,6 @@
 [package]
 name = "docx2moodle"
-version = "1.0.0"
+version = "1.0.1"
 description = "Turn a Word quiz into Moodle questions"
 edition = "2021"
 

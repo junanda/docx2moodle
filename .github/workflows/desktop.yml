@@ -1,6 +1,6 @@
 # Builds the desktop app for Windows, macOS and Linux.
-# Run it from the Actions tab ("Run workflow"), or push a tag like v1.0.0.
-# The installers appear under the run's "Artifacts".
+# Run it from the Actions tab ("Run workflow"): the installers appear under the run's "Artifacts".
+# Push a tag like v1.0.1 and they are also published as a GitHub Release of that version.
 name: Desktop app
 
 on:
@@ -70,3 +70,40 @@ jobs:
             desktop/src-tauri/target/release/bundle/appimage/*.AppImage
             desktop/src-tauri/target/release/bundle/deb/*.deb
           if-no-files-found: error
+
+  release:
+    # Only for version tags, and only when every OS built.
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: docx2moodle ${{ github.ref_name }}
+          generate_release_notes: true
+          body: |
+            ## Download
+
+            | Computer | File |
+            |---|---|
+            | Windows 10/11 | `.msi` (installer), or `-setup.exe` |
+            | Mac with Apple silicon (M1 or newer) | `.dmg` |
+            | Linux | `.AppImage` (no install), or `.deb` (Ubuntu, Debian) |
+
+            These builds are not code-signed yet, so the first start shows a warning:
+            - **Windows**: "Windows protected your PC" → **More info** → **Run anyway**.
+            - **macOS**: right-click the app → **Open** → **Open**. Only the first time.
+            - **Linux AppImage**: make it executable first (`chmod +x`, or Properties → allow running as a program).
+          files: |
+            dist/**/*.msi
+            dist/**/*.exe
+            dist/**/*.dmg
+            dist/**/*.AppImage
+            dist/**/*.deb
+          fail_on_unmatched_files: true
