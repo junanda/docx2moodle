@@ -1,7 +1,7 @@
 {
   "name": "docx2moodle-desktop",
   "private": true,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Desktop app for docx2moodle: Tauri window around the Python server",
   "scripts": {
     "server": ".venv/bin/python build_sidecar.py",

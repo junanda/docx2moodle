@@ -115,7 +115,17 @@ button, select, label[for], summary { cursor: pointer; }
 }
 .topnav a:hover { color: var(--ink); background: var(--surface-3); }
 .topnav a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
-main { max-width: 1240px; margin: 0 auto; padding: 32px 24px 72px; }
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+main { flex: 1 0 auto; width: 100%; max-width: 1240px; margin: 0 auto; padding: 32px 24px 72px; }
+
+/* ---- footer: who made the app ---- */
+.site-footer { border-top: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 13px; }
+.site-footer-inner {
+  max-width: 1240px; margin: 0 auto; padding: 16px 24px;
+  display: flex; justify-content: space-between; align-items: center; gap: 6px 24px; flex-wrap: wrap;
+}
+.site-footer strong { color: var(--ink); font-weight: 650; }
+.site-footer-name { color: var(--ink); font-weight: 700; }
 
 /* ---- buttons & inputs ---- */
 .btn {
@@ -464,6 +474,7 @@ details.more[open] summary::before { transform: rotate(45deg); }
 @media (max-width: 860px) {
   main { padding: 20px 16px 56px; }
   .topbar { padding: 0 16px; height: 56px; }
+  .site-footer-inner { padding: 14px 16px; flex-direction: column; align-items: flex-start; }
   .topnav a { padding: 7px 8px; }
   .hero h1 { font-size: 24px; }
   .review-head { position: static; margin: 0 0 16px; padding: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; border: none; }
