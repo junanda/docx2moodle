@@ -1,0 +1,6 @@
+.venv/
+node_modules/
+build/
+src-tauri/target/
+src-tauri/server/
+src-tauri/gen/

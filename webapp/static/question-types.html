@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Question types · docx2moodle</title>
+  <link rel="preload" href="plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="app.css">
+  <style>
+    .qt { max-width: 1040px; }
+    .qt h1 { font-size: 28px; margin-bottom: 8px; }
+    .qt > p.lead { color: var(--muted); margin: 0 0 24px; max-width: 720px; font-size: 16px; }
+    .qt section.card { margin-bottom: 18px; padding: 22px 24px; scroll-margin-top: 16px; }
+    .qt h2 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; font-size: 19px; }
+    .qt h3 { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 8px; }
+    .qt p { margin: 0 0 10px; }
+    .qt ul { margin: 0 0 4px; padding-left: 20px; }
+    .qt li { margin-bottom: 4px; }
+    .qt code { font-family: var(--mono); font-size: 13px; background: var(--surface-3); padding: 1px 5px; border-radius: 4px; }
+    .qt pre {
+      font-family: var(--mono); font-size: 13.5px; line-height: 1.6; background: var(--surface-2);
+      border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px 14px; margin: 0;
+      white-space: pre-wrap; overflow-wrap: anywhere;
+    }
+    .qt .b { font-weight: 700; }
+    .qt .note { color: var(--muted); }
+    .does { margin: 0 0 16px; color: var(--muted); }
+    .pair-cols { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; margin: 14px 0; }
+    .sees { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px 14px; background: var(--surface); }
+    .sees p { margin: 0 0 8px; }
+    .mock-opt { display: flex; gap: 8px; align-items: center; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; margin-top: 6px; font-size: 14px; }
+    .mock-radio { width: 14px; height: 14px; border: 2px solid var(--line-strong); border-radius: 50%; flex: none; }
+    .mock-radio.sq { border-radius: 3px; }
+    .mock-input { display: inline-block; min-width: 110px; padding: 3px 8px; border: 1px solid var(--line-strong); border-radius: 5px; color: var(--muted); font-size: 13px; background: var(--surface-2); }
+    .mock-select { display: inline-block; min-width: 90px; padding: 1px 8px; border: 1px solid var(--line-strong); border-radius: 5px; font-size: 13px; background: var(--surface-2); }
+    .mock-select::after { content: " ▾"; color: var(--muted); }
+    .mock-drop { display: inline-block; min-width: 70px; height: 22px; vertical-align: middle; border: 1.5px dashed var(--accent); border-radius: 5px; background: var(--accent-soft); }
+    .mock-drag { display: flex; gap: 8px; align-items: center; padding: 6px 10px; border: 1px solid var(--line-strong); border-radius: 6px; margin-top: 6px; background: var(--surface-2); font-size: 14px; }
+    .mock-drag::before { content: "⋮⋮"; color: var(--muted); letter-spacing: -2px; }
+    .chip { display: inline-block; padding: 2px 9px; margin: 6px 4px 0 0; border: 1px solid var(--line-strong); border-radius: 5px; background: var(--surface-2); font-size: 13px; font-weight: 600; }
+    .kw { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+    .overview { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .overview th { text-align: left; font-size: 12.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+    .overview td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .overview tr:last-child td { border-bottom: none; }
+    .overview td:first-child a { font-weight: 650; text-decoration: none; }
+    .overview td:first-child a:hover { text-decoration: underline; }
+    .callout { border-left: 3px solid var(--warn); background: var(--warn-soft); padding: 10px 14px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 14px; margin-top: 12px; }
+    @media (max-width: 760px) {
+      .pair-cols { grid-template-columns: 1fr; }
+      .overview .col-kw { display: none; }
+      .qt section.card { padding: 18px 16px; }
+    }
+  </style>
+  <script defer src="desktop.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/#/"><span class="brand-mark" aria-hidden="true">W→M</span><span>docx2moodle</span></a>
+    <nav class="topnav"><a href="/#/">Conversions</a><a aria-current="page" href="question-types.html">Question types</a><a href="guide.html">Formatting guide</a></nav>
+  </header>
+  <main class="qt">
+    <h1>Question types and how to write them</h1>
+    <p class="lead">Every kind of question Moodle can take from a Word file: what students do with it, and exactly what to type in Word.
+      Start each question with its number (<code>1.</code>). For general layout rules, see the <a href="guide.html">formatting guide</a>,
+      or <a href="/sample-quiz.docx">download a sample file</a> that has one of each.</p>
+
+    <section class="card" style="padding:0;overflow:hidden" aria-labelledby="ov">
+      <h2 id="ov" class="sr">Overview</h2>
+      <div class="table-wrap">
+        <table class="overview">
+          <thead><tr><th>Type</th><th>What students do</th><th class="col-kw">How it is recognised</th></tr></thead>
+          <tbody>
+            <tr><td><a href="#multichoice">Multiple choice</a></td><td>Pick one option</td><td class="col-kw">Lettered options, one marked</td></tr>
+            <tr><td><a href="#multiresponse">Multiple answers</a></td><td>Tick every right option</td><td class="col-kw">Two or more options marked</td></tr>
+            <tr><td><a href="#truefalse">True / false</a></td><td>Choose True or False</td><td class="col-kw"><code>T F*</code> or <code>Ans: True</code></td></tr>
+            <tr><td><a href="#shortanswer">Short answer</a></td><td>Type a word or short phrase</td><td class="col-kw"><code>Ans:</code> with a few words</td></tr>
+            <tr><td><a href="#numerical">Numeric</a></td><td>Type a number, maybe with a unit</td><td class="col-kw"><code>Ans:</code> with a number</td></tr>
+            <tr><td><a href="#essay">Essay</a></td><td>Write a long answer; the teacher marks it</td><td class="col-kw">No options, long or no answer</td></tr>
+            <tr><td><a href="#matching">Matching</a></td><td>Choose the match for each item from a drop-down</td><td class="col-kw">"Match" / "Jodohkan" and pairs</td></tr>
+            <tr><td><a href="#cloze">Fill in the blanks (cloze)</a></td><td>Fill gaps in a text: typed, drop-down or number</td><td class="col-kw"><code>[[...]]</code> in the text</td></tr>
+            <tr><td><a href="#gapselect">Select missing words</a></td><td>Pick each missing word from drop-downs of one word list</td><td class="col-kw"><code>[[...]]</code> + <code>Type: select missing words</code></td></tr>
+            <tr><td><a href="#ddwtos">Drag and drop into text</a></td><td>Drag words from a word bank into gaps</td><td class="col-kw"><code>[[...]]</code> + <code>Type: drag and drop</code></td></tr>
+            <tr><td><a href="#ordering">Ordering</a></td><td>Drag items into the right order</td><td class="col-kw">"Urutkan" / "put in order" or <code>Type: ordering</code></td></tr>
+            <tr><td><a href="#description">Text only</a></td><td>Nothing; it is a reading or instruction</td><td class="col-kw"><code>Type: description</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="multichoice">
+      <h2>Multiple choice <span class="kw">one right answer</span></h2>
+      <p class="does">Students see the options and pick one.</p>
+      <div class="pair-cols">
+        <div><h3>Write in Word</h3>
+<pre>1. Which gas do plants take in?
+A) Oxygen
+B) Carbon dioxide*
+C) Nitrogen
+D) Helium</pre></div>
+        <div><h3>Student sees</h3><div class="sees">
+          <p>Which gas do plants take in?</p>
+          <div class="mock-opt"><span class="mock-radio"></span>A. Oxygen</div>
+          <div class="mock-opt"><span class="mock-radio"></span>B. Carbon dioxide</div>
+          <div class="mock-opt"><span class="mock-radio"></span>C. Nitrogen</div>
+          <div class="mock-opt"><span class="mock-radio"></span>D. Helium</div>
+        </div></div>
+      </div>
+      <ul>
+        <li>Mark the right option with <code>*</code>, <span class="b">bold</span>, a highlight, or a line <code>Ans: B</code> (also <code>Jawaban: B</code>, <code>Kunci: B</code>).</li>
+        <li>Options can be on one line: <code>A) Venus  B) Mercury*  C) Mars</code>.</li>
+        <li>Options with "all of the above" or "none of the above" are not shuffled.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="multiresponse">
+      <h2>Multiple answers <span class="kw">select all that apply</span></h2>
+      <p class="does">Students tick every right option. Each right tick earns part of the mark; wrong ticks take marks away, so ticking everything scores zero.</p>
+      <div class="pair-cols">
+        <div><h3>Write in Word</h3>
+<pre>2. Which of these are planets?
+a) Mars
+b) The Moon
+c) Venus
+d) The Sun
+Ans: a, c</pre></div>
+        <div><h3>Student sees</h3><div class="sees">
+          <p>Which of these are planets?</p>
+          <div class="mock-opt"><span class="mock-radio sq"></span>a. Mars</div>
+          <div class="mock-opt"><span class="mock-radio sq"></span>b. The Moon</div>
+          <div class="mock-opt"><span class="mock-radio sq"></span>c. Venus</div>
+          <div class="mock-opt"><span class="mock-radio sq"></span>d. The Sun</div>
+        </div></div>
+      </div>
+      <p>Mark two or more options in any way, or list them: <code>Ans: A, C</code>. To force this type when only one option is right, add <code>Type: multiple response</code>.</p>
+    </section>
+
+    <section class="card" id="truefalse">
+      <h2>True / false</h2>
+      <p class="does">Students choose True or False.</p>
+      <div class="pair-cols">
+        <div><h3>Write in Word</h3>
+<pre>3. Sound travels faster than light.
+T   F*</pre></div>
+        <div><h3>Student sees</h3><div class="sees">
+          <p>Sound travels faster than light.</p>
+          <div class="mock-opt"><span class="mock-radio"></span>True</div>
+          <div class="mock-opt"><span class="mock-radio"></span>False</div>
+        </div></div>
+      </div>
+      <p>Also works: <code>True / False*</code>, options <code>a) True  b) False</code> with one marked, or <code>Ans: False</code> under the question.</p>
+    </section>
+
+    <section class="card" id="shortanswer">
+      <h2>Short answer</h2>
+      <p class="does">Students type a word or a short phrase. It is right when it equals one of the accepted answers.</p>
+      <div class="pair-cols">
+        <div><h3>Write in Word</h3>
+<pre>4. Name the force that pulls things to the Earth.
+Ans: gravity | gravitation
+
+5. What is the chemical symbol for sodium?
+Ans: Na
+Case sensitive: yes</pre></div>
+        <div><h3>Student sees</h3><div class="sees">
+          <p>Name the force that pulls things to the Earth.</p>
+          <p>Answer: <span class="mock-input">type here</span></p>
+        </div></div>
+      </div>
+      <ul>
+        <li>Separate several accepted answers with <code>|</code>, <code>;</code> or <code>/</code>.</li>
+        <li>Capital letters are ignored, unless you add <code>Case sensitive: yes</code>. Then "Na" is right and "na" is wrong.</li>
+        <li>An answer longer than five words becomes an essay model answer instead. Add <code>Type: short answer</code> to keep it short answer.</li>
+        <li>In Moodle you can use <code>*</code> inside an answer as a wildcard: <code>Ans: photo*</code> accepts "photosynthesis".</li>
+      </ul>
+    </section>
+
+    <section class="card" id="numerical">
+      <h2>Numeric</h2>
+      <p class="does">Students type a number. It is right when it is close enough to the answer. A unit is optional for them.</p>
+      <div class="pair-cols">
+        <div><h3>Write in Word</h3>
+<pre>6. Water boils at what °C at sea level?
+Ans: 100 ± 1
+
+7. How long is a standard school ruler?
+Ans: 30 cm</pre></div>
+        <div><h3>Student sees</h3><div class="sees">
+          <p>How long is a standard school ruler?</p>
+          <p>Answer: <span class="mock-input">e.g. 30 cm</span></p>
+        </div></div>
+      </div>
+      <ul>
+        <li><code>± 1</code> (or <code>+- 1</code>) accepts anything from 99 to 101. Without it, only the exact number is right.</li>
+        <li>A unit after the number (<code>30 cm</code>) is kept: students can answer "30" or "30 cm". You can also write it on its own line: <code>Unit: cm</code> (<code>Satuan: cm</code>).</li>
+        <li>Use a dot for decimals: <code>Ans: 9.8</code>.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="essay">
+      <h2>Essay</h2>
+      <p class="does">Students write a longer answer in a text box. Moodle does not mark it: the teacher grades it by hand.</p>
+      <div class="pair-cols">
+        <div><h3>Write in Word</h3>
+<pre>8. Explain why the sky looks blue.
+Answer:
+Sunlight is scattered by air molecules;
+blue light scatters the most.
+Points: 5</pre></div>
+        <div><h3>Student sees</h3><div class="sees">
+          <p>Explain why the sky looks blue.</p>
+          <div class="mock-input" style="display:block;min-height:70px">Write your answer…</div>
+        </div></div>
+      </div>
+      <p>The lines under <code>Answer:</code> become the model answer for the marker; students never see it. A question with no options and no answer also becomes an essay.</p>
+    </section>
+
+    <section class="card" id="matching">
+      <h2>Matching</h2>
+      <p class="does">Students see each item with a drop-down and pick its match.</p>
+      <div class="pair-cols">
+        <div><h3>Write in Word</h3>
+<pre>9. Jodohkan organ dengan fungsinya.
+Paru-paru = pertukaran gas
+Ginjal = menyaring darah
+Lambung = mencerna makanan
+= memompa darah</pre></div>
+        <div><h3>Student sees</h3><div class="sees">
+          <p>Jodohkan organ dengan fungsinya.</p>
+          <p>Paru-paru <span class="mock-select">choose</span></p>
+          <p>Ginjal <span class="mock-select">choose</span></p>
+          <p>Lambung <span class="mock-select">choose</span></p>
+        </div></div>
+      </div>
+      <ul>
+        <li>The question must ask to match ("match", "jodohkan", "pasangkan", "cocokkan", "hubungkan") or say <code>Type: matching</code>.</li>
+        <li>A line starting with <code>=</code> adds an extra wrong answer.</li>
+        <li>Two lists with a key (<code>Kunci: 1-b, 2-c, 3-a</code>) and two-column tables work too: see the <a href="guide.html#matching">formatting guide</a>.</li>
+        <li>Moodle needs at least 2 items and 3 different answers.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="cloze">
+      <h2>Fill in the blanks (cloze)</h2>
+      <p class="does">Students fill several gaps in one text. Each gap is its own small question: typed, a drop-down, or a number.</p>
+      <div class="pair-cols">
+        <div><h3>Write in Word</h3>
+<pre>10. The heart has [[*four, two, three]] chambers
+and pumps [[blood]] around the body.
+Gravity on Earth is [[9.8 ± 0.1]] m/s².</pre></div>
+        <div><h3>Student sees</h3><div class="sees">
+          <p>The heart has <span class="mock-select">&nbsp;</span> chambers and pumps <span class="mock-input">&nbsp;</span> around the body.
+            Gravity on Earth is <span class="mock-input">&nbsp;</span> m/s².</p>
+        </div></div>
+      </div>
+      <ul>
+        <li><code>[[word]]</code>: a typed gap. Several right answers: <code>[[colour, color]]</code>.</li>
+        <li><code>[[*right, wrong, wrong]]</code>: a drop-down with its own choices. The <code>*</code> marks the right one.</li>
+        <li><code>[[9.8 ± 0.1]]</code>: a number gap.</li>
+        <li>Answers that contain commas: separate them with <code>|||</code>.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="gapselect">
+      <h2>Select missing words <span class="kw">drop-downs, one word list</span></h2>
+      <p class="does">Students pick each missing word from a drop-down. Every drop-down offers the same list: all the answers plus your extra wrong words.</p>
+      <div class="pair-cols">
+        <div><h3>Write in Word</h3>
+<pre>11. The capital of Japan is [[Tokyo]] and
+the capital of Peru is [[Lima]].
+Type: select missing words
+Distractors: Osaka, Cusco</pre></div>
+        <div><h3>Student sees</h3><div class="sees">
+          <p>The capital of Japan is <span class="mock-select">&nbsp;</span> and the capital of Peru is <span class="mock-select">&nbsp;</span>.</p>
+          <p class="note small">Each drop-down: Tokyo, Lima, Osaka, Cusco</p>
+        </div></div>
+      </div>
+      <ul>
+        <li>Write each gap as <code>[[the right word]]</code>.</li>
+        <li>The <code>Type:</code> line is what tells it apart from cloze. Also accepted: <code>Type: dropdown</code>, <code>Tipe: pilih kata</code>.</li>
+        <li><code>Distractors:</code> (or <code>Pengecoh:</code>) adds wrong words to the list, separated by commas. It is optional but makes guessing harder.</li>
+        <li>Use this instead of cloze when the gaps share one set of choices, so you only write the words once.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="ddwtos">
+      <h2>Drag and drop into text <span class="kw">word bank</span></h2>
+      <p class="does">Students drag words from a word bank under the text into the gaps. It is written exactly like select missing words; only the type line changes.</p>
+      <div class="pair-cols">
+        <div><h3>Write in Word</h3>
+<pre>12. Water freezes at [[0]] °C
+and boils at [[100]] °C.
+Type: drag and drop
+Distractors: 50, 10</pre></div>
+        <div><h3>Student sees</h3><div class="sees">
+          <p>Water freezes at <span class="mock-drop"></span> °C and boils at <span class="mock-drop"></span> °C.</p>
+          <div><span class="chip">0</span><span class="chip">100</span><span class="chip">50</span><span class="chip">10</span></div>
+        </div></div>
+      </div>
+      <ul>
+        <li>Also accepted: <code>Type: drag words</code>, <code>Tipe: seret kata</code>.</li>
+        <li>The same word can fill several gaps (<code>[[on]] … [[on]]</code>); it can then be dragged more than once.</li>
+        <li>Words are plain text: no pictures or formatting.</li>
+        <li>Works well on tablets and for younger students.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="ordering">
+      <h2>Ordering</h2>
+      <p class="does">Students see the items shuffled and drag them into the right order. Each item in the right place earns part of the mark.</p>
+      <div class="pair-cols">
+        <div><h3>Write in Word</h3>
+<pre>13. Urutkan tahapan metamorfosis kupu-kupu.
+a. Telur
+b. Ulat
+c. Kepompong
+d. Kupu-kupu</pre></div>
+        <div><h3>Student sees</h3><div class="sees">
+          <p>Urutkan tahapan metamorfosis kupu-kupu.</p>
+          <div class="mock-drag">Kepompong</div>
+          <div class="mock-drag">Telur</div>
+          <div class="mock-drag">Kupu-kupu</div>
+          <div class="mock-drag">Ulat</div>
+        </div></div>
+      </div>
+      <ul>
+        <li>Write the items <strong>in the right order</strong>, lettered, numbered or one per line. Moodle shuffles them.</li>
+        <li>It is recognised when the question says "urutkan", "susunlah … urutan", "put … in order" or "arrange … in order", and no option is marked. Or add <code>Type: ordering</code> (<code>Tipe: urutan</code>).</li>
+        <li>Already wrote the items scrambled? Give the right order in a key: <code>Ans: b, c, a, d</code>.</li>
+        <li>Items are plain text: pictures in items are left out.</li>
+      </ul>
+      <p class="callout">Ordering is built into Moodle 4.4 and later. On older Moodle sites, ask the administrator to install the "Ordering" question type plugin first, or the import will skip these questions.</p>
+    </section>
+
+    <section class="card" id="description">
+      <h2>Text only</h2>
+      <p class="does">Not a question: a reading passage, picture or instructions shown between questions. It has no marks.</p>
+<pre>14. Read the story below, then answer the next questions.
+(the story)
+Type: description</pre>
+      <p style="margin-top:10px">To share one passage with several questions instead, see <a href="guide.html#shared">shared passages</a>.</p>
+    </section>
+
+    <section class="card" id="types-line">
+      <h2>Choosing the type yourself</h2>
+      <p>The type is usually guessed from the layout. When it guesses wrong, add a <code>Type:</code> line (or <code>Tipe:</code>) under the question:</p>
+<pre>Type: multiple choice      Type: multiple response     Type: true/false
+Type: short answer         Type: numeric               Type: essay
+Type: matching             Type: cloze                 Type: select missing words
+Type: drag and drop        Type: ordering              Type: description</pre>
+      <p style="margin-top:10px">You can also change the type of any question in the review screen before you download.</p>
+    </section>
+  </main>
+</body>
+</html>

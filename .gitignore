@@ -1,0 +1,14 @@
+# Personal files and local notes, not part of the app
+/Claude outputs/
+/kuis-*.docx
+/replica/
+/.claude/
+
+# Python
+__pycache__/
+*.pyc
+
+# The web app's database: everyone's conversions, questions and pictures
+webapp/data/
+
+.DS_Store

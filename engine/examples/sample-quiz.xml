@@ -1,0 +1,799 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category>
+      <text>$course$/top/Year 9/Science</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q01 Which gas do plants take in for photosynthesis?</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Which gas do plants take in for photosynthesis?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text />
+    </generalfeedback>
+    <defaultgrade>2</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber />
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text />
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text />
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text />
+    </incorrectfeedback>
+    <shownumcorrect />
+    <answer fraction="0" format="html">
+      <text>Oxygen</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>Carbon dioxide</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Nitrogen</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Helium</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q02 Which of these are planets? (choose two)</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Which of these are planets? (choose two)&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text />
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber />
+    <single>false</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text />
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text />
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text />
+    </incorrectfeedback>
+    <shownumcorrect />
+    <answer fraction="50" format="html">
+      <text>Mars</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="-50" format="html">
+      <text>The Moon</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="50" format="html">
+      <text>Venus</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="-50" format="html">
+      <text>The Sun</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q03 What is the chemical symbol for sodium?</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;What is the chemical symbol for sodium?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;It comes from the Latin name, natrium.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber />
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text />
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text />
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text />
+    </incorrectfeedback>
+    <shownumcorrect />
+    <answer fraction="0" format="html">
+      <text>So</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>Na</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Sd</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>S</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q04 What is \frac{1}{2} as a decimal?</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;What is \(\frac{1}{2}\) as a decimal?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text />
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber />
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text />
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text />
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text />
+    </incorrectfeedback>
+    <shownumcorrect />
+    <answer fraction="0" format="html">
+      <text>0.2</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>0.5</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>0.12</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>2.0</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="truefalse">
+    <name>
+      <text>Q05 Sound travels faster than light.</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Sound travels faster than light.&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text />
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber />
+    <answer fraction="0" format="moodle_auto_format">
+      <text>true</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>false</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="shortanswer">
+    <name>
+      <text>Q06 Name the force that pulls objects towards the Earth.</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Name the force that pulls objects towards the Earth.&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text />
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber />
+    <usecase>0</usecase>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>gravity</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>gravitation</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="numerical">
+    <name>
+      <text>Q07 Water boils at what temperature in °C at sea level?</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Water boils at what temperature in °C at sea level?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text />
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber />
+    <answer fraction="100" format="moodle_auto_format">
+      <text>100</text>
+      <tolerance>1</tolerance>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <units />
+    <unitgradingtype>0</unitgradingtype>
+    <unitpenalty>0.1</unitpenalty>
+    <showunits>3</showunits>
+    <unitsleft>0</unitsleft>
+  </question>
+  <question type="essay">
+    <name>
+      <text>Q08 Explain why the sky looks blue.</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Explain why the sky looks blue.&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text />
+    </generalfeedback>
+    <defaultgrade>5</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber />
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>10</responsefieldlines>
+    <minwordlimit />
+    <maxwordlimit />
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist />
+    <graderinfo format="html">
+      <text>&lt;p&gt;Sunlight is scattered by air molecules; shorter blue wavelengths scatter the most.&lt;/p&gt;</text>
+    </graderinfo>
+    <responsetemplate format="html">
+      <text />
+    </responsetemplate>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Q09 The heart has ___ chambers and pumps ___ around the…</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;The heart has {1:MULTICHOICE:=four~two~three} chambers and pumps {1:SHORTANSWER:=blood} around the body.&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text />
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber />
+  </question>
+  <question type="matching">
+    <name>
+      <text>Q10 Match each organ to its job.</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Match each organ to its job.&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text />
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber />
+    <shuffleanswers>true</shuffleanswers>
+    <correctfeedback format="html">
+      <text />
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text />
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text />
+    </incorrectfeedback>
+    <shownumcorrect />
+    <subquestion format="html">
+      <text>Lungs</text>
+      <answer>
+        <text>gas exchange</text>
+      </answer>
+    </subquestion>
+    <subquestion format="html">
+      <text>Kidneys</text>
+      <answer>
+        <text>filter blood</text>
+      </answer>
+    </subquestion>
+    <subquestion format="html">
+      <text>Stomach</text>
+      <answer>
+        <text>digest food</text>
+      </answer>
+    </subquestion>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q11 Which metal melts at the higher temperature?</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Use the table to answer questions 11 to 12.&lt;/p&gt;&lt;table border="1" cellpadding="4"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Metal&lt;/td&gt;&lt;td&gt;Melting point (°C)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Iron&lt;/td&gt;&lt;td&gt;1538&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Copper&lt;/td&gt;&lt;td&gt;1085&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;Which metal melts at the higher temperature?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text />
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber />
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text />
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text />
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text />
+    </incorrectfeedback>
+    <shownumcorrect />
+    <answer fraction="100" format="html">
+      <text>Iron</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Copper</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="numerical">
+    <name>
+      <text>Q12 What is the melting point of copper in °C?</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Use the table to answer questions 11 to 12.&lt;/p&gt;&lt;table border="1" cellpadding="4"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Metal&lt;/td&gt;&lt;td&gt;Melting point (°C)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Iron&lt;/td&gt;&lt;td&gt;1538&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Copper&lt;/td&gt;&lt;td&gt;1085&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;What is the melting point of copper in °C?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text />
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber />
+    <answer fraction="100" format="moodle_auto_format">
+      <text>1085</text>
+      <tolerance>0</tolerance>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <units />
+    <unitgradingtype>0</unitgradingtype>
+    <unitpenalty>0.1</unitpenalty>
+    <showunits>3</showunits>
+    <unitsleft>0</unitsleft>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q13 What colour is the dot?</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;What colour is the dot? &lt;img src="@@PLUGINFILE@@/dot.png" alt=""&gt;&lt;/p&gt;</text>
+      <file name="dot.png" path="/" encoding="base64">iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEElEQVR4nGM4IScHRAwQCgAfJgQRoo8irwAAAABJRU5ErkJggg==</file>
+    </questiontext>
+    <generalfeedback format="html">
+      <text />
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber />
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text />
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text />
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text />
+    </incorrectfeedback>
+    <shownumcorrect />
+    <answer fraction="100" format="html">
+      <text>Red</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Blue</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Green</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="matching">
+    <name>
+      <text>Q14 Match each country to its capital.</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Match each country to its capital.&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text />
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber />
+    <shuffleanswers>true</shuffleanswers>
+    <correctfeedback format="html">
+      <text />
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text />
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text />
+    </incorrectfeedback>
+    <shownumcorrect />
+    <subquestion format="html">
+      <text>Japan</text>
+      <answer>
+        <text>Tokyo</text>
+      </answer>
+    </subquestion>
+    <subquestion format="html">
+      <text>Kenya</text>
+      <answer>
+        <text>Nairobi</text>
+      </answer>
+    </subquestion>
+    <subquestion format="html">
+      <text>Peru</text>
+      <answer>
+        <text>Lima</text>
+      </answer>
+    </subquestion>
+    <subquestion format="html">
+      <text />
+      <answer>
+        <text>Cairo</text>
+      </answer>
+    </subquestion>
+  </question>
+  <question type="matching">
+    <name>
+      <text>Q15 Match each instrument to what it measures.</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Match each instrument to what it measures.&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text />
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber />
+    <shuffleanswers>true</shuffleanswers>
+    <correctfeedback format="html">
+      <text />
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text />
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text />
+    </incorrectfeedback>
+    <shownumcorrect />
+    <subquestion format="html">
+      <text>Thermometer</text>
+      <answer>
+        <text>temperature</text>
+      </answer>
+    </subquestion>
+    <subquestion format="html">
+      <text>Barometer</text>
+      <answer>
+        <text>air pressure</text>
+      </answer>
+    </subquestion>
+    <subquestion format="html">
+      <text>Anemometer</text>
+      <answer>
+        <text>wind speed</text>
+      </answer>
+    </subquestion>
+    <subquestion format="html">
+      <text />
+      <answer>
+        <text>humidity</text>
+      </answer>
+    </subquestion>
+  </question>
+  <question type="gapselect">
+    <name>
+      <text>Q16 The capital of Japan is ___ and the capital of…</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;The capital of Japan is [[1]] and the capital of Peru is [[2]].&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text />
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber />
+    <shuffleanswers>1</shuffleanswers>
+    <correctfeedback format="html">
+      <text />
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text />
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text />
+    </incorrectfeedback>
+    <shownumcorrect />
+    <selectoption>
+      <text>Tokyo</text>
+      <group>1</group>
+    </selectoption>
+    <selectoption>
+      <text>Lima</text>
+      <group>1</group>
+    </selectoption>
+    <selectoption>
+      <text>Osaka</text>
+      <group>1</group>
+    </selectoption>
+    <selectoption>
+      <text>Cusco</text>
+      <group>1</group>
+    </selectoption>
+  </question>
+  <question type="ddwtos">
+    <name>
+      <text>Q17 Water freezes at ___ °C and boils at ___ °C.</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Water freezes at [[1]] °C and boils at [[2]] °C.&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text />
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber />
+    <shuffleanswers>1</shuffleanswers>
+    <correctfeedback format="html">
+      <text />
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text />
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text />
+    </incorrectfeedback>
+    <shownumcorrect />
+    <dragbox>
+      <text>0</text>
+      <group>1</group>
+    </dragbox>
+    <dragbox>
+      <text>100</text>
+      <group>1</group>
+    </dragbox>
+    <dragbox>
+      <text>50</text>
+      <group>1</group>
+    </dragbox>
+    <dragbox>
+      <text>10</text>
+      <group>1</group>
+    </dragbox>
+  </question>
+  <question type="ordering">
+    <name>
+      <text>Q18 Put the stages of a butterfly’s life in order.</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Put the stages of a butterfly’s life in order.&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text />
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber />
+    <layouttype>VERTICAL</layouttype>
+    <selecttype>ALL</selecttype>
+    <selectcount>0</selectcount>
+    <gradingtype>ABSOLUTE_POSITION</gradingtype>
+    <showgrading>SHOW</showgrading>
+    <numberingstyle>none</numberingstyle>
+    <correctfeedback format="html">
+      <text />
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text />
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text />
+    </incorrectfeedback>
+    <shownumcorrect />
+    <answer fraction="1.0000000" format="moodle_auto_format">
+      <text>Egg</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="2.0000000" format="moodle_auto_format">
+      <text>Caterpillar</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="3.0000000" format="moodle_auto_format">
+      <text>Pupa</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="4.0000000" format="moodle_auto_format">
+      <text>Butterfly</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="numerical">
+    <name>
+      <text>Q19 How long is a standard school ruler?</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;How long is a standard school ruler?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text />
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber />
+    <answer fraction="100" format="moodle_auto_format">
+      <text>30</text>
+      <tolerance>0</tolerance>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <units>
+      <unit>
+        <multiplier>1</multiplier>
+        <unit_name>cm</unit_name>
+      </unit>
+    </units>
+    <unitgradingtype>0</unitgradingtype>
+    <unitpenalty>0.1</unitpenalty>
+    <showunits>0</showunits>
+    <unitsleft>0</unitsleft>
+  </question>
+  <question type="shortanswer">
+    <name>
+      <text>Q20 What is the chemical symbol for sodium? (capitals matter)</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;What is the chemical symbol for sodium? (capitals matter)&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text />
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber />
+    <usecase>1</usecase>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>Na</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+</quiz>

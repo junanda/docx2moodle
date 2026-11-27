@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formatting guide · docx2moodle</title>
+  <link rel="preload" href="plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="app.css">
+  <style>
+    .guide { max-width: 820px; }
+    .guide h1 { font-size: 26px; margin-bottom: 8px; }
+    .guide > p.lead { color: var(--muted); margin: 0 0 24px; }
+    .guide section { margin-bottom: 18px; padding: 20px 22px; }
+    .guide h2 { margin-bottom: 8px; }
+    .guide p { margin: 0 0 10px; }
+    .guide ul { margin: 0 0 10px; padding-left: 20px; }
+    .guide pre {
+      font-family: var(--mono); font-size: 13.5px; line-height: 1.55; background: var(--surface-2);
+      border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px 14px; overflow-x: auto; margin: 0 0 10px;
+      white-space: pre-wrap;
+    }
+    .guide code { font-family: var(--mono); font-size: 13px; background: var(--surface-2); padding: 1px 4px; border-radius: 4px; }
+    .guide .b { font-weight: 700; }
+    .guide .hl { background: #fde68a; color: #1b2129; }
+    .toc { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; }
+    .toc a { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; }
+  </style>
+  <script defer src="desktop.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/#/"><span class="brand-mark" aria-hidden="true">W→M</span><span>docx2moodle</span></a>
+    <nav class="topnav"><a href="/#/">Conversions</a><a href="question-types.html">Question types</a><a aria-current="page" href="guide.html">Formatting guide</a></nav>
+  </header>
+  <main class="guide">
+    <h1>How to write the Word file</h1>
+    <p class="lead">Most tests work as they are. If a question comes out wrong, these are the patterns the converter looks for.
+      <a href="/sample-quiz.docx">Download a sample file</a> that uses all of them.
+      For what each question type looks like to students, including word banks and ordering, see <a href="question-types.html">Question types</a>.</p>
+
+    <nav class="toc" aria-label="Sections">
+      <a href="#questions">Questions</a><a href="#options">Options</a><a href="#answers">Right answers</a>
+      <a href="#tf">True / false</a><a href="#open">Typed answers</a><a href="#cloze">Fill in the blanks</a>
+      <a href="#matching">Matching</a><a href="#shared">Shared passages</a><a href="#extras">Points, feedback, categories</a>
+      <a href="#content">Images and equations</a><a href="#trouble">When it goes wrong</a>
+    </nav>
+
+    <section class="card" id="questions">
+      <h2>Questions</h2>
+      <p>Start every question with its number: <code>1.</code> <code>1)</code> <code>Q1.</code> or <code>Question 1:</code>. Word's automatic numbering works too. Number all questions or none of them.</p>
+      <ul>
+        <li>Numbers must go up. If a new part of the test starts again at 1, that is fine.</li>
+        <li>With no numbers at all, leave an empty line between questions.</li>
+        <li>Text before the first question (title, instructions) is ignored.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="options">
+      <h2>Options</h2>
+      <p>Letter the options: <code>a)</code> <code>A.</code> <code>(a)</code>. Numbered options like <code>1)</code> work when the questions use the other style (<code>1.</code>). Bullets work as well. Options can sit one per line, two per line, or all on one line:</p>
+<pre>3. Which planet is closest to the Sun?
+A) Venus   B) Mercury*   C) Mars   D) Earth</pre>
+    </section>
+
+    <section class="card" id="answers">
+      <h2>Marking the right answer</h2>
+      <p>Use any one of these:</p>
+<pre>a) Oxygen
+b) Carbon dioxide*          ← an asterisk after (or before) the option
+<span class="b">c) Nitrogen</span>                 ← bold
+<span class="hl">d) Argon</span>                    ← highlight
+Ans: B                      ← an answer line under the options (Jawaban: B and Kunci: B work too)</pre>
+      <p>More than one right answer: <code>Ans: A, C</code>, or mark each one. The question becomes "select one or more".</p>
+      <p>Or put an answer key at the very end of the file, under a line that says <code>Answer Key</code> or <code>Kunci Jawaban</code>:</p>
+<pre>Answer Key
+1. B
+2. A, D
+3. 42</pre>
+      <p>Short keys on one line (<code>1-B 2-C 3-A</code>) and two-column tables work too.</p>
+    </section>
+
+    <section class="card" id="tf">
+      <h2>True / false</h2>
+<pre>4. Sound travels faster than light.
+T   F*</pre>
+      <p>Also accepted: <code>True / False*</code>, options a) True b) False with one marked, or <code>Ans: False</code>.</p>
+    </section>
+
+    <section class="card" id="open">
+      <h2>Typed answers: short, numeric and essay</h2>
+<pre>5. Name the force that pulls things towards the Earth.
+Answer: gravity | gravitation          ← short answer, any of these is right
+
+6. How many degrees in a right angle?
+Ans: 90                                ← numeric
+7. Water boils at what °C?
+Ans: 100 ± 1                           ← numeric with a margin (+- also works)
+
+8. Explain why the sky is blue.
+Answer:
+Sunlight scatters off air molecules…   ← essay, with a model answer for the marker</pre>
+      <p>A question with no options and no answer becomes an essay.</p>
+    </section>
+
+    <section class="card" id="cloze">
+      <h2>Fill in the blanks (cloze)</h2>
+<pre>9. The heart has [[*four, two, three]] chambers and pumps [[blood]] around the [[body, whole body]].</pre>
+      <ul>
+        <li><code>[[*right, wrong, wrong]]</code> is a drop-down. The asterisk marks the right one.</li>
+        <li><code>[[word]]</code> or <code>[[word, other word]]</code> is a typed blank with its accepted answers.</li>
+        <li><code>[[9.8 ± 0.1]]</code> is a number blank.</li>
+        <li><code>____ [word]</code> (four or more underscores) also makes a typed blank.</li>
+        <li>Answers that contain commas: separate them with <code>|||</code>. A real bracket: <code>\[</code>.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="matching">
+      <h2>Matching</h2>
+      <p>The question must ask to match: "match", "jodohkan", "pasangkan", "cocokkan" or "hubungkan". Or add a <code>Type: matching</code> line under it. Then write the pairs in any of these four ways.</p>
+      <p><strong>One pair per line.</strong> A line that starts with <code>=</code> adds an extra wrong answer.</p>
+<pre>10. Jodohkan organ dengan fungsinya.
+Paru-paru = pertukaran gas
+Ginjal = menyaring darah
+Lambung = mencerna makanan
+= memompa darah</pre>
+      <p><strong>Two lists and a key.</strong> Number the items and letter the answers. Answers the key doesn't use become extra wrong answers.</p>
+<pre>11. Jodohkanlah kolom A dengan kolom B!
+1) Paru-paru          a. mencerna makanan
+2) Ginjal             b. pertukaran gas
+3) Lambung            c. menyaring darah
+                      d. memompa darah
+Kunci: 1-b, 2-c, 3-a</pre>
+      <ul>
+        <li>The lists can be side by side (separated by a tab) or one under the other.</li>
+        <li>Items numbered <code>1.</code> <code>2.</code> like the questions also work, as long as the lettered answers come after them.</li>
+        <li>The key can be written <code>1-b, 2-c, 3-a</code>, <code>1b 2c 3a</code> or <code>BCA</code>. It can also go in the answer key at the end: <code>11. 1-b, 2-c, 3-a</code>.</li>
+        <li>With no key, the items are still read. You pick each answer in the review screen.</li>
+      </ul>
+      <p><strong>A two-column table.</strong> Each row is a pair. Put the column titles in bold, or call them "Kolom A" and "Kolom B", so they are not read as a pair. A row with an empty left cell adds an extra wrong answer. If the answer column is lettered (a, b, c, either in the cell or in its own column), add a key under the table as above.</p>
+      <p>Moodle needs at least two items and three different answers.</p>
+      <p>A multiple choice question about pairs, such as "Pasangan yang tepat adalah… a. 1-b, 2-c", stays multiple choice as long as its right option is marked.</p>
+    </section>
+
+    <section class="card" id="shared">
+      <h2>A passage or table shared by several questions</h2>
+<pre>Read the passage and answer questions 11 to 13.
+(the passage, a table, or an image)
+11. …</pre>
+      <p>"…the next 3 questions" works too. The passage is copied into each of those questions.</p>
+    </section>
+
+    <section class="card" id="extras">
+      <h2>Points, feedback, categories and tags</h2>
+      <p>Add lines under a question, after its options:</p>
+<pre>Points: 2
+Category: Year 9/Biology
+Feedback: Mitochondria make most of the cell's ATP.
+Correct Feedback: Well done.
+Incorrect Feedback: Look at section 2.3 again.
+Choice Feedback:
+That one stores DNA.
+Right — the powerhouse.
+Tags: cells, organelles
+Difficulty: easy
+Type: essay</pre>
+      <ul>
+        <li><code>Choice Feedback:</code> takes one line per option, in order.</li>
+        <li>A <code>Category:</code> line before the first question applies to every question.</li>
+        <li><code>Type:</code> forces a type when the guess is wrong: multiple choice, multiple response, true/false, short answer, numeric, essay, matching, cloze, select missing words, drag and drop, ordering, description. See <a href="question-types.html#types-line">Question types</a>.</li>
+        <li><code>Distractors:</code>, <code>Unit:</code> and <code>Case sensitive: yes</code> are explained with their <a href="question-types.html">question types</a>.</li>
+        <li>Keep <code>Feedback:</code> as the last line: everything after it, up to the next question, is feedback.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="content">
+      <h2>Images, tables and equations</h2>
+      <ul>
+        <li>Pictures and tables stay in the question. Charts, text boxes and grouped shapes don't: paste them as a picture instead.</li>
+        <li>Use PNG or JPG pictures. EMF and WMF pictures (often old equations, Visio drawings or pastes from Excel) can't be shown in a browser or in Moodle; the review screen marks them so you can replace them.</li>
+        <li>Pictures inserted with "Link to File" are not saved inside the Word file, so they can't be carried over. Insert them normally, or add them in the review screen.</li>
+        <li>Equations made with Word's equation editor (Insert → Equation) are kept and shown in Moodle. MathType objects are not: convert them in MathType to Office Math first.</li>
+        <li>Bold, italic, underline, superscript, subscript and code font (Consolas, Courier) are kept.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="trouble">
+      <h2>When it goes wrong</h2>
+      <ul>
+        <li><strong>"Not a .docx file"</strong>: open the file in Word and save it as Word Document (.docx). Old .doc files and "web page" saves don't work.</li>
+        <li><strong>Questions run together</strong>: check that each one starts with a number and that numbers go up.</li>
+        <li><strong>A matching question came out as multiple choice or essay</strong>: check that it says "jodohkan" (or match, pasangkan, cocokkan, hubungkan) and that its key looks like <code>1-b, 2-c</code>.</li>
+        <li><strong>"No correct option marked"</strong>: the question is kept as an essay so that Moodle still accepts the file. Mark the answer in Word, or click its letter in the review screen.</li>
+        <li><strong>A picture shows as a blank box or as "[picture not saved in the file: …]"</strong>: click the picture in the review screen, then the picture button in the toolbar, and choose a PNG or JPG. You can also paste or drop a picture into any text box.</li>
+        <li><strong>Everything else</strong>: fix it in the review screen. You can change the type, the options and the answers before you download.</li>
+      </ul>
+      <p>To import in Moodle: open your course, go to <em>Question bank → Import</em>, choose <em>Moodle XML format</em>, and upload the file.</p>
+    </section>
+  </main>
+</body>
+</html>
