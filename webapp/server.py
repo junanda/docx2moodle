@@ -343,8 +343,11 @@ class Handler(BaseHTTPRequestHandler):
             raise BadRequest('The file is empty.')
         category = unquote(self.headers.get('X-Category') or '').strip()[:255]
         job_id = self.store.create_job(filename[:255], category or None)
+        # Describe the job as accepted, before the conversion starts: on a fast machine it
+        # can finish before this reply is written, and the reply would then vary.
+        accepted = job_summary(self.store.get_job(job_id))
         threading.Thread(target=run_conversion, args=(self.store, job_id, data, category), daemon=True).start()
-        self._json(job_summary(self.store.get_job(job_id)), HTTPStatus.ACCEPTED)
+        self._json(accepted, HTTPStatus.ACCEPTED)
 
     def get_job(self, job_id):
         job = self._job(job_id)
