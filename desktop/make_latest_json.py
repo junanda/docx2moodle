@@ -22,12 +22,14 @@ TARGETS = {
     '.app.tar.gz': ['darwin-aarch64-app', 'darwin-aarch64'],  # only Apple silicon is built
     '.AppImage': ['linux-x86_64-appimage', 'linux-x86_64'],
     '.deb': ['linux-x86_64-deb'],
+    '.rpm': ['linux-x86_64-rpm'],
 }
 
 
 def main(dist, version, base_url):
     platforms = {}
     for sig in sorted(Path(dist).rglob('*.sig')):
+        print(f'found {sig.relative_to(dist)}')
         name = sig.name[:-len('.sig')]
         suffix = next((s for s in TARGETS if name.endswith(s)), None)
         if suffix is None:
