@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "docx2moodle",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "identifier": "com.docx2moodle.desktop",
   "build": {
     "frontendDist": "../loading"
@@ -30,6 +30,18 @@
     ],
     "macOS": {
       "minimumSystemVersion": "11.0"
+    },
+    "createUpdaterArtifacts": true
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEYxQTI4Qzc3RTNBRTc2ODEKUldTQmRxN2pkNHlpOGJkT3Joak5GV3ZMblYvVmZLMnhkOWhXdlJwNTU0T3AxTGFrN2pCamJtVTUK",
+      "endpoints": [
+        "https://github.com/junanda/docx2moodle/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
     }
   }
 }

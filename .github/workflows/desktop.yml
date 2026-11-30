@@ -1,6 +1,10 @@
 # Builds the desktop app for Windows, macOS and Linux.
 # Run it from the Actions tab ("Run workflow"): the installers appear under the run's "Artifacts".
-# Push a tag like v1.0.1 and they are also published as a GitHub Release of that version.
+# Push a tag like v1.0.1 and they are also published as a GitHub Release of that version,
+# with the latest.json that installed apps read to offer the update.
+#
+# Needs the repository secret TAURI_SIGNING_PRIVATE_KEY: the update signing key made by
+# `npx tauri signer generate` (see desktop/README.md). Every update is signed with it.
 name: Desktop app
 
 on:
@@ -56,6 +60,9 @@ jobs:
 
       - name: Build the app
         working-directory: desktop
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ''
         run: |
           npm ci
           npx tauri build
@@ -69,6 +76,8 @@ jobs:
             desktop/src-tauri/target/release/bundle/dmg/*.dmg
             desktop/src-tauri/target/release/bundle/appimage/*.AppImage
             desktop/src-tauri/target/release/bundle/deb/*.deb
+            desktop/src-tauri/target/release/bundle/macos/*.app.tar.gz
+            desktop/src-tauri/target/release/bundle/*/*.sig
           if-no-files-found: error
 
   release:
@@ -79,9 +88,16 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
+
       - uses: actions/download-artifact@v4
         with:
           path: dist
+
+      - name: Describe the update for installed apps
+        run: >
+          python3 desktop/make_latest_json.py dist ${{ github.ref_name }}
+          https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}
 
       - uses: softprops/action-gh-release@v2
         with:
@@ -106,4 +122,7 @@ jobs:
             dist/**/*.dmg
             dist/**/*.AppImage
             dist/**/*.deb
+            dist/**/*.app.tar.gz
+            dist/**/*.sig
+            dist/latest.json
           fail_on_unmatched_files: true

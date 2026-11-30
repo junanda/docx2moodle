@@ -225,6 +225,7 @@ class Handler(BaseHTTPRequestHandler):
     # The desktop app's window cannot download files the way a browser does, so there the
     # page asks the server to save them straight into this folder instead.
     downloads = None  # set by make_server in desktop mode
+    app_version = None  # the desktop app's version, shown in the page footer
 
     routes = [
         ('GET', r'/api/jobs', 'list_jobs'),
@@ -433,7 +434,10 @@ class Handler(BaseHTTPRequestHandler):
         })
 
     def info(self):
-        self._json({'desktop': self.downloads is not None})
+        info = {'desktop': self.downloads is not None}
+        if self.app_version:
+            info['version'] = self.app_version
+        self._json(info)
 
     def _can_save(self):
         # A JSON body makes the browser ask first (CORS preflight), so a web page
@@ -543,11 +547,12 @@ def downloads_folder():
     return folder if folder.is_dir() else Path.home()
 
 
-def make_server(host, port, data_dir, downloads=None):
+def make_server(host, port, data_dir, downloads=None, app_version=None):
     data_dir = Path(data_dir)
     data_dir.mkdir(parents=True, exist_ok=True)
     handler = type('BoundHandler', (Handler,), {'store': Store(str(data_dir / 'app.db')),
-                                                 'downloads': Path(downloads) if downloads else None})
+                                                 'downloads': Path(downloads) if downloads else None,
+                                                 'app_version': app_version})
     return ThreadingHTTPServer((host, port), handler)
 
 
@@ -567,9 +572,11 @@ def main(argv=None):
     ap.add_argument('--data', default=str(ROOT / 'data'), help='folder for the SQLite database')
     ap.add_argument('--desktop', action='store_true',
                     help='run for the desktop app: save downloads to the Downloads folder, stop when stdin closes')
+    ap.add_argument('--app-version', help='version of the desktop app, shown in the page footer')
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s')
-    httpd = make_server(args.host, args.port, args.data, downloads_folder() if args.desktop else None)
+    httpd = make_server(args.host, args.port, args.data, downloads_folder() if args.desktop else None,
+                        args.app_version)
     if args.desktop:
         threading.Thread(target=_exit_when_stdin_closes, daemon=True).start()
     # The desktop app reads the port from this line, so it must not wait in a buffer.
