@@ -240,7 +240,8 @@ class DesktopModeTest(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.downloads = Path(self.tmp.name) / 'Downloads'
         self.downloads.mkdir()
-        self.httpd = server.make_server('127.0.0.1', 0, Path(self.tmp.name) / 'data', downloads=self.downloads)
+        self.httpd = server.make_server('127.0.0.1', 0, Path(self.tmp.name) / 'data', downloads=self.downloads,
+                                        app_version='1.2.3')
         threading.Thread(target=self.httpd.serve_forever, daemon=True).start()
         self.c = Client(f'http://127.0.0.1:{self.httpd.server_port}')
 
@@ -250,7 +251,7 @@ class DesktopModeTest(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_saves_xml_and_sample_to_downloads(self):
-        self.assertEqual(self.c.call('GET', '/api/info')[1], {'desktop': True})
+        self.assertEqual(self.c.call('GET', '/api/info')[1], {'desktop': True, 'version': '1.2.3'})
         status, job, _ = self.c.upload(build_docx(['1. Pick', 'a) yes*', 'b) no']), filename='Kuis 1.docx')
         job = self.c.wait(job['id'])
         for expected in ('Kuis 1.xml', 'Kuis 1 (2).xml'):

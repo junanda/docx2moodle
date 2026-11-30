@@ -2,8 +2,13 @@
 
 // In the desktop app the window cannot download files the way a browser does, so the
 // server saves them straight into the Downloads folder. In a browser nothing changes.
+// The footer also says which version of the app is installed.
 window.isDesktop = false;
-fetch('/api/info').then((r) => r.json()).then((info) => { window.isDesktop = !!info.desktop; }).catch(() => {});
+fetch('/api/info').then((r) => r.json()).then((info) => {
+  window.isDesktop = !!info.desktop;
+  const name = document.querySelector('.site-footer-name');
+  if (info.version && name) name.textContent = `docx2moodle ${info.version}`;
+}).catch(() => {});
 
 function desktopToast(message, kind = 'info', ms = 6000) {
   let wrap = document.getElementById('toasts');
