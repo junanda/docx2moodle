@@ -40,7 +40,7 @@ Hasil build:
 |---|---|
 | macOS | `bundle/macos/docx2moodle.app`, `bundle/dmg/docx2moodle_1.0.0_aarch64.dmg` |
 | Windows | `bundle/msi/*.msi`, `bundle/nsis/*-setup.exe` |
-| Linux | `bundle/appimage/*.AppImage`, `bundle/deb/*.deb` |
+| Linux | `bundle/appimage/*.AppImage`, `bundle/deb/*.deb`, `bundle/rpm/*.rpm` |
 
 Jalankan `build_sidecar.py` lagi setiap kali kode di `engine/` atau `webapp/` berubah.
 
@@ -58,7 +58,7 @@ Mac Intel belum ikut di-build. Runner `macos-latest` hanya menghasilkan versi Ap
 
 Setiap kali dibuka, aplikasi mengecek `latest.json` di rilis terbaru GitHub (`releases/latest/download/latest.json`). Kalau ada versi lebih baru, muncul dialog **Update available**. Pilih **Update now**, dan aplikasi mengunduh, memasang, lalu membuka ulang dirinya. Data konversi tidak ikut terhapus. Tanpa internet, pengecekan dilewati diam-diam.
 
-Setiap jenis installer mendapat update dari jenis yang sama: `.msi` dari `.msi`, `-setup.exe` dari `-setup.exe`, `.deb` dari `.deb` (meminta password admin), `.AppImage` dari `.AppImage`, dan macOS dari `docx2moodle.app.tar.gz`. File `latest.json` dibuat oleh `make_latest_json.py` di workflow rilis.
+Setiap jenis installer mendapat update dari jenis yang sama: `.msi` dari `.msi`, `-setup.exe` dari `-setup.exe`, `.deb` dari `.deb` dan `.rpm` dari `.rpm` (keduanya meminta password admin), `.AppImage` dari `.AppImage`, dan macOS dari `docx2moodle.app.tar.gz`. File `latest.json` dibuat oleh `make_latest_json.py` di workflow rilis.
 
 **Kunci tanda tangan update.** Setiap update ditandatangani, dan aplikasi menolak update yang tanda tangannya tidak cocok dengan kunci publik di `tauri.conf.json` (`plugins.updater.pubkey`).
 

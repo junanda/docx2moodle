@@ -20,7 +20,7 @@ jobs:
         include:
           - os: windows-latest   # .msi and setup .exe
           - os: macos-latest     # .app and .dmg for Apple silicon Macs
-          - os: ubuntu-22.04     # .AppImage and .deb; older glibc runs on more distributions
+          - os: ubuntu-22.04     # .AppImage, .deb and .rpm; older glibc runs on more distributions
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -76,6 +76,7 @@ jobs:
             desktop/src-tauri/target/release/bundle/dmg/*.dmg
             desktop/src-tauri/target/release/bundle/appimage/*.AppImage
             desktop/src-tauri/target/release/bundle/deb/*.deb
+            desktop/src-tauri/target/release/bundle/rpm/*.rpm
             desktop/src-tauri/target/release/bundle/macos/*.app.tar.gz
             desktop/src-tauri/target/release/bundle/*/*.sig
           if-no-files-found: error
@@ -110,7 +111,7 @@ jobs:
             |---|---|
             | Windows 10/11 | `.msi` (installer), or `-setup.exe` |
             | Mac with Apple silicon (M1 or newer) | `.dmg` |
-            | Linux | `.AppImage` (no install), or `.deb` (Ubuntu, Debian) |
+            | Linux | `.AppImage` (no install), `.deb` (Ubuntu, Debian), or `.rpm` (Fedora, openSUSE) |
 
             These builds are not code-signed yet, so the first start shows a warning:
             - **Windows**: "Windows protected your PC" → **More info** → **Run anyway**.
@@ -122,6 +123,7 @@ jobs:
             dist/**/*.dmg
             dist/**/*.AppImage
             dist/**/*.deb
+            dist/**/*.rpm
             dist/**/*.app.tar.gz
             dist/**/*.sig
             dist/latest.json
